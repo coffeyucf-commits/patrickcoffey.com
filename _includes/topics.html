@@ -1,0 +1,6 @@
+{% assign cats = site.categories | sort %}
+{% if cats.size > 0 %}
+<div class="topics"><span class="lbl">Topics</span>
+{% for c in cats %}<a href="{{ '/topics/' | relative_url }}#{{ c[0] | slugify }}">{{ c[0] }}<b>{{ c[1].size }}</b></a>{% endfor %}
+</div>
+{% endif %}

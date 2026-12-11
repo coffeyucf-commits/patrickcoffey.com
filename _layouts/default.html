@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{% seo %}
+<link rel="icon" href="{{ '/assets/img/favicon.png' | relative_url }}">
+<link rel="alternate" type="application/rss+xml" title="Patrick Coffey" href="{{ '/feed.xml' | absolute_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,50;1,9..144,300..700,50&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+</head>
+<body class="{{ page.body_class | default: 'page' }}">
+<div class="grain" aria-hidden="true"></div>
+<header class="top">
+  <a class="brand" href="{{ '/' | relative_url }}" aria-label="Patrick Coffey, home"><span class="mono">PC</span><span class="brand-name">Patrick Coffey</span></a>
+  <nav class="nav" aria-label="Primary">
+    <a href="{{ '/writing/' | relative_url }}" {% if page.url contains '/writing' %}aria-current="page"{% endif %}>Writing</a>
+    <a href="{{ '/topics/' | relative_url }}" {% if page.url == '/topics/' %}aria-current="page"{% endif %}>Topics</a>
+    <a href="{{ '/about/' | relative_url }}" {% if page.url == '/about/' %}aria-current="page"{% endif %}>About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  {% include socials.html class="top-social" %}
+</header>
+<main id="main">
+{{ content }}
+</main>
+{% include newsletter.html %}
+<footer class="foot" id="contact">
+  <div class="foot-grid">
+    <div class="foot-say">
+      <p class="eyebrow">Say hello</p>
+      <h2 class="foot-h">If you think we should connect, <em>hit me up.</em></h2>
+      <p class="foot-p">I'm always open to getting to know cool people who are doing, or working on, big things.</p>
+      <p><a class="btn" data-mail href="#">Email me</a></p>
+    </div>
+    <div class="foot-links">
+      {% include socials.html class="foot-social" labels=true %}
+      <p class="foot-small"><a href="{{ '/feed.xml' | relative_url }}">RSS</a> · <a href="{{ '/privacy/' | relative_url }}">Privacy</a></p>
+      <p class="foot-small">© {{ 'now' | date: '%Y' }} Patrick Coffey. Boca Raton, Florida.</p>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){var u="{{ site.email_user }}",d="{{ site.email_domain }}";document.querySelectorAll("[data-mail]").forEach(function(a){a.href="mailto:"+u+"@"+d;});
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{rootMargin:"0px 0px -10% 0px"});document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});}else{document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in");});}})();
+</script>
+</body>
+</html>

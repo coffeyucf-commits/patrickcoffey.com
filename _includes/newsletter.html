@@ -1,0 +1,14 @@
+{% if site.kit_form_id != "" %}
+<section class="news reveal" aria-labelledby="news-h">
+  <div class="news-in">
+    <p class="eyebrow">The letter</p>
+    <h2 id="news-h" class="news-h">New posts, <em>straight to you.</em></h2>
+    <p class="news-p">No schedule, no filler. When I write something worth your time, you get it.</p>
+    <form action="https://app.kit.com/forms/{{ site.kit_form_id }}/subscriptions" method="post" class="news-form" data-sv-form="{{ site.kit_form_id }}">
+      <label class="sr" for="nl-email">Email address</label>
+      <input id="nl-email" name="email_address" type="email" required placeholder="you@example.com" autocomplete="email">
+      <button class="btn" type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+{% endif %}

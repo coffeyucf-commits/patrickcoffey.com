@@ -1,0 +1,17 @@
+---
+layout: default
+title: Topics
+permalink: /topics/
+description: "Everything on patrickcoffey.com, grouped by topic."
+---
+<section class="wrap sec">
+  <div class="sec-head"><div><p class="eyebrow">Topics</p><h1 class="sec-h">By <em>subject.</em></h1></div></div>
+  {% include topics.html %}
+  {% assign cats = site.categories | sort %}
+  {% for c in cats %}
+  <div class="tgroup" id="{{ c[0] | slugify }}">
+    <h2>{{ c[0] }}</h2>
+    {% assign cp = c[1] %}{% include postlist.html posts=cp %}
+  </div>
+  {% endfor %}
+</section>

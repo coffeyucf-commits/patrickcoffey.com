@@ -1,0 +1,14 @@
+{% assign ps = include.posts %}{% if include.limit %}{% assign ps = ps | slice: 0, include.limit %}{% endif %}
+{% if ps.size > 0 %}
+<ul class="plist">
+{% for p in ps %}
+  <li><a href="{{ p.url | relative_url }}">
+    <div class="when"><time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%b %-d, %Y" }}</time>{% assign w = p.content | strip_html | number_of_words %}<span>{{ w | divided_by: 220 | plus: 1 }} min</span></div>
+    <div><h3>{{ p.title }}{% if p.categories.size > 0 %}<span class="tag">{{ p.categories | first }}</span>{% endif %}</h3>{% if p.excerpt %}<p>{{ p.description | default: p.excerpt | strip_html | truncate: 160 }}</p>{% endif %}</div>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a></li>
+{% endfor %}
+</ul>
+{% else %}
+<p class="empty">First posts are on the way.</p>
+{% endif %}

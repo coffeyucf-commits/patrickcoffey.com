@@ -1,0 +1,31 @@
+title: Patrick Coffey
+tagline: Father (first). Husband (also first). Entrepreneur (third).
+description: "Patrick Coffey writes about building audiences by email, points and travel, and life in Boca Raton. Co-founder of LOP Solutions."
+url: "https://patrickcoffey.com"
+baseurl: ""
+author:
+  name: Patrick Coffey
+  twitter: PatrickCoffey
+twitter:
+  username: PatrickCoffey
+  card: summary_large_image
+social:
+  name: Patrick Coffey
+  links:
+    - https://x.com/PatrickCoffey
+    - https://www.instagram.com/coffeyucf/
+instagram: coffeyucf
+x_handle: PatrickCoffey
+email_user: patrick
+email_domain: patrickcoffey.com
+kit_form_id: ""
+defaults:
+  - scope: { path: "", type: "posts" }
+    values: { layout: post, image: /assets/img/og-default.jpg }
+  - scope: { path: "" }
+    values: { image: /assets/img/og-default.jpg }
+permalink: /writing/:title/
+plugins: [jekyll-feed, jekyll-seo-tag, jekyll-sitemap]
+feed: { path: feed.xml, posts_limit: 20 }
+markdown: kramdown
+exclude: [README.md, Gemfile, Gemfile.lock]

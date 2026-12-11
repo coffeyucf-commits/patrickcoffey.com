@@ -1,0 +1,14 @@
+---
+layout: default
+title: Writing, from the start
+permalink: /writing/from-the-start/
+description: "Patrick Coffey's writing in the order it happened, starting in 2025."
+---
+<section class="wrap sec">
+  <div class="sec-head">
+    <div><p class="eyebrow">Writing</p><h1 class="sec-h">From the <em>start.</em></h1></div>
+    <a class="more" href="{{ '/writing/' | relative_url }}">Newest first</a>
+  </div>
+  {% assign chrono = site.posts | reverse %}
+  {% include postlist.html posts=chrono %}
+</section>
