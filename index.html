@@ -37,13 +37,14 @@ footer a{color:var(--mute)}
 .privacy p{font-size:16px;color:var(--mute)}
 .privacy p:first-of-type{color:var(--ink)}
 @media (max-width:520px){header{flex-direction:column;align-items:flex-start}nav a{margin:0 18px 0 0}}
+.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;padding:12px 22px;border-radius:8px;font-weight:600}.btn:hover{opacity:.9}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
   <a href="./"><img src="img/logo.png" alt="Patrick Coffey"></a>
-  <nav><a href="./#about">About</a><a href="privacy.html">Privacy</a></nav>
+  <nav><a href="./#about">About</a><a href="./#contact">Contact</a><a href="privacy.html">Privacy</a></nav>
 </header>
 
 <main>
@@ -78,9 +79,15 @@ footer a{color:var(--mute)}
     <p>Make the best of this life.</p>
     <div class="sign">Your #1 Fan,<b>Patrick Coffey</b></div>
   </section>
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>If you think we should connect, hit me up. I&rsquo;m always open to getting to know cool people who are doing (or working on) big things.</p>
+    <p><a class="btn" id="mail" href="#">Email Patrick</a></p>
+  </section>
 </main>
 
 <footer><span>&copy; 2026 Patrick Coffey. All rights reserved.</span><a href="privacy.html">Privacy Policy</a></footer>
 </div>
+<script>(function(){var a=document.getElementById("mail"),u="patrick",d="patrickcoffey.com";a.href="mailto:"+u+"@"+d;a.textContent="Email Patrick";})();</script>
 </body>
 </html>
